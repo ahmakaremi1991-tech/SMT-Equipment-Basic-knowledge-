@@ -158,7 +158,7 @@ function magGeo(W){                           // open-frame magazine for inner w
   const out={};for(const k in parts){out[k]=BGU.mergeBufferGeometries(parts[k],false);parts[k].forEach(g=>g.dispose());}return _magGeo[W]=out;}
 function magMesh(par,face){const g=new THREE.Group();par.add(g);
   const G=magGeo(MG.W);[['w',M.magW],['c',M.comb]].forEach(([k,mt])=>{const m=new THREE.Mesh(G[k],mt);m.castShadow=true;m.receiveShadow=true;g.add(m);});
-  label(g,MG.tag,70,30,face*(MG.L/2+.5),MG.H-15,0,{bg:'#1b1d20',fg:'#ffffff',pw:180,size:.72,ry:face*PI/2});
+  label(g,MG.tag,MG.tagW||70,MG.tagH||30,face*(MG.L/2+.5),MG.H-(MG.tagH||30)/2,0,{bg:MG.tagBg||'#1b1d20',fg:MG.tagFg||'#ffffff',pw:180,size:.72,ry:face*PI/2});   // the sorting line colours it by width
   return g;}
 function buildMagHandler(m,isLoader){
   const L=m.L,x0=-L/2,x1=L/2,z1=m.z1,z0=m.z0,H=1750,s=isLoader?1:-1;
