@@ -26,3 +26,10 @@ All pages share the same UI (White / Dark gray theme, collapsible left panel, on
 Machine models are generic (no brand names) and based on manufacturer datasheets, drawings and reference photos.
 
 `source/` holds the build scripts and source fragments used to generate the HTML files (three.js is bundled into each page).
+
+## Skills
+Two reusable Claude skills made from this project:
+- `.claude/skills/smt-equipment-knowledge/`: SMT line equipment, mechanics, magazines, sorting line, EN/RO terms
+- `.claude/skills/3d-machine-simulator-html/`: how to build fast 3D HTML machine/robot simulators in this style (with a starter robot-cell page)
+
+Claude Code sessions on this repository load them automatically. For claude.ai, upload `skills/*.zip` under Settings → Capabilities → Skills.
